@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprende Canva desde cero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple-50: #EEEDFE; --purple-200: #AFA9EC; --purple-400: #7F77DD;
+    --purple-600: #534AB7; --purple-800: #3C3489; --purple-900: #26215C;
+    --teal-50: #E1F5EE; --teal-200: #5DCAA5; --teal-400: #1D9E75;
+    --teal-600: #0F6E56; --teal-800: #085041;
+    --amber-50: #FAEEDA; --amber-200: #FAC775; --amber-400: #EF9F27;
+    --amber-600: #BA7517; --amber-800: #633806;
+    --coral-50: #FAECE7; --coral-200: #F0997B; --coral-400: #D85A30; --coral-800: #4A1B0C;
+    --pink-50: #FBEAF0; --pink-600: #993556; --pink-800: #4B1528;
+    --blue-50: #E6F1FB; --blue-400: #378ADD; --blue-800: #0C447C;
+    --green-50: #EAF3DE; --green-400: #639922; --green-800: #173404;
+    --gray-50: #F1EFE8; --gray-100: #D3D1C7; --gray-200: #B4B2A9;
+    --gray-400: #888780; --gray-600: #5F5E5A; --gray-800: #444441; --gray-900: #2C2C2A;
+    --red-50: #FCEBEB; --red-600: #A32D2D; --red-800: #501313;
+    --bg: #FAFAF8; --surface: #FFFFFF; --border: rgba(0,0,0,0.1);
+    --text: #1a1a18; --text-muted: #5F5E5A; --text-hint: #888780;
+    --radius: 10px; --radius-lg: 14px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* LAYOUT */
+  .wrapper { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--purple-800) 0%, var(--purple-600) 60%, var(--teal-400) 100%);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -20px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 8px; }
+  .hero h1 { font-family: 'Sora', sans-serif; font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 6px; line-height: 1.2; position: relative; z-index: 1; }
+  .hero p { font-size: 14px; color: rgba(255,255,255,0.78); margin-bottom: 1.25rem; position: relative; z-index: 1; }
+
+  .progress-wrap { background: rgba(255,255,255,0.2); border-radius: 20px; height: 8px; overflow: hidden; margin-bottom: 6px; }
+  .progress-fill { height: 8px; border-radius: 20px; background: var(--teal-200); transition: width 0.6s cubic-bezier(.4,0,.2,1); width: 0%; }
+  .progress-label { font-size: 12px; color: rgba(255,255,255,0.7); }
+
+  .star-counter { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); padding: 5px 12px; border-radius: 20px; font-size: 13px; color: #FAC775; margin-top: 10px; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .tab-btn {
+    font-size: 13px; font-weight: 500;
+    padding: 7px 14px; border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .tab-btn:hover { background: var(--gray-50); border-color: var(--gray-200); }
+  .tab-btn.active { background: var(--purple-800); color: white; border-color: var(--purple-800); }
+  .tab-btn.done { border-color: var(--teal-400); color: var(--teal-600); background: var(--teal-50); }
+  .tab-btn .tab-check { display: none; }
+  .tab-btn.done .tab-check { display: inline; }
+  .tab-btn.done .tab-icon { display: none; }
+
+  /* MODULE */
+  .module { display: none; }
+  .module.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .module-header { display: flex; align-items: center; gap: 14px; margin-bottom: 1.25rem; }
+  .mod-icon { width: 52px; height: 52px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+  .mod-title { font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 700; color: var(--text); }
+  .mod-sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .card p, .card li { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+  .card ul { padding-left: 1.2rem; }
+  .card li { margin-bottom: 5px; }
+  .card strong { color: var(--text); font-weight: 600; }
+
+  .tip { background: var(--teal-50); border-radius: var(--radius); border-left: 3px solid var(--teal-400); padding: 0.75rem 1rem; margin: 0.75rem 0; }
+  .tip p { font-size: 13px; color: var(--teal-800); }
+
+  /* ACTIVITY */
+  .activity {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .badge-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.4px;
+    padding: 4px 10px; border-radius: 20px; margin-bottom: 10px;
+  }
+  .pill-here { background: var(--purple-50); color: var(--purple-800); }
+  .pill-canva { background: var(--teal-50); color: var(--teal-600); }
+  .pill-reto { background: var(--amber-50); color: var(--amber-600); }
+  .pill-reflexion { background: var(--pink-50); color: var(--pink-600); }
+  .pill-final { background: var(--coral-50); color: var(--coral-400); }
+
+  .activity h4 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .activity p { font-size: 14px; color: var(--text-muted); line-height: 1.65; margin-bottom: 10px; }
+
+  /* COPY BLOCK */
+  .copy-block {
+    background: var(--gray-50); border-radius: var(--radius);
+    border: 1px solid var(--gray-100); padding: 1rem 1rem 1rem 1rem;
+    margin: 0.75rem 0; position: relative;
+  }
+  .copy-block p { font-size: 13px; color: var(--gray-900); line-height: 1.65; white-space: pre-line; }
+  .copy-btn {
+    position: absolute; top: 10px; right: 10px;
+    font-size: 11px; padding: 4px 10px;
+    background: var(--surface); border: 1px solid var(--gray-200);
+    border-radius: var(--radius); cursor: pointer; color: var(--text-muted);
+    display: flex; align-items: center; gap: 4px; font-weight: 500;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { background: var(--gray-50); }
+  .copy-btn.copied { background: var(--teal-50); color: var(--teal-600); border-color: var(--teal-200); }
+
+  /* QUIZ */
+  .quiz-question { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 7px; }
+  .quiz-opt {
+    font-size: 13px; padding: 10px 14px;
+    border-radius: var(--radius); border: 1.5px solid var(--border);
+    background: var(--bg); cursor: pointer; color: var(--text);
+    text-align: left; transition: all 0.15s; font-family: inherit;
+  }
+  .quiz-opt:hover:not(:disabled) { background: var(--gray-50); border-color: var(--gray-200); }
+  .quiz-opt.correct { background: var(--teal-50); border-color: var(--teal-400); color: var(--teal-800); font-weight: 500; }
+  .quiz-opt.wrong { background: var(--red-50); border-color: #F09595; color: var(--red-800); }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-fb { font-size: 13px; margin-top: 10px; padding: 9px 13px; border-radius: var(--radius); display: none; }
+  .quiz-fb.ok { background: var(--teal-50); color: var(--teal-800); border: 1px solid var(--teal-200); }
+  .quiz-fb.fail { background: var(--red-50); color: var(--red-600); border: 1px solid #F7C1C1; }
+
+  /* GOALS */
+  .goals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  @media (max-width: 480px) { .goals-grid { grid-template-columns: 1fr; } }
+  .goal-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 12px; border-radius: var(--radius);
+    background: var(--bg); border: 1px solid var(--border); cursor: pointer;
+    transition: all 0.15s;
+  }
+  .goal-item:hover { border-color: var(--purple-200); }
+  .goal-item.checked { background: var(--teal-50); border-color: var(--teal-200); }
+  .goal-circle {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid var(--purple-200);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px; transition: all 0.2s;
+    font-size: 11px; color: white;
+  }
+  .goal-item.checked .goal-circle { background: var(--teal-400); border-color: var(--teal-400); }
+  .goal-text { font-size: 13px; color: var(--text-muted); line-height: 1.4; }
+  .goal-item.checked .goal-text { color: var(--teal-800); }
+
+  /* CANVA BUTTON */
+  .canva-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--purple-400); color: white;
+    padding: 10px 20px; border-radius: var(--radius);
+    border: none; font-size: 14px; font-weight: 600;
+    cursor: pointer; margin-top: 12px; text-decoration: none;
+    transition: background 0.2s; font-family: inherit;
+  }
+  .canva-btn:hover { background: var(--purple-800); }
+
+  /* NAV */
+  .nav-row { display: flex; align-items: center; gap: 8px; margin-top: 1.5rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 500; padding: 9px 16px;
+    border-radius: var(--radius); border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--text-muted);
+    cursor: pointer; font-family: inherit; transition: all 0.15s;
+  }
+  .btn:hover { background: var(--gray-50); }
+  .btn.primary { background: var(--purple-800); color: white; border-color: var(--purple-800); }
+  .btn.primary:hover { background: var(--purple-900); }
+  .btn.success { background: var(--teal-400); color: white; border-color: var(--teal-400); }
+  .btn.success:hover { background: var(--teal-600); }
+  .btn.success:disabled { background: var(--teal-200); border-color: var(--teal-200); cursor: default; }
+
+  /* BADGE EARNED */
+  .badge-earned {
+    display: none; align-items: center; gap: 12px;
+    background: var(--amber-50); border: 1.5px solid var(--amber-200);
+    border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin-top: 1rem;
+    animation: popIn 0.4s cubic-bezier(.175,.885,.32,1.275);
+  }
+  .badge-earned.show { display: flex; }
+  @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .badge-earned .badge-icon { font-size: 32px; flex-shrink: 0; }
+  .badge-earned strong { font-size: 14px; color: var(--amber-800); display: block; }
+  .badge-earned span.badge-desc { font-size: 13px; color: var(--amber-600); }
+
+  /* FINAL */
+  .final-celebration {
+    display: none;
+    background: linear-gradient(135deg, var(--purple-50), var(--teal-50));
+    border: 1.5px solid var(--purple-200);
+    border-radius: var(--radius-lg); padding: 2rem; text-align: center; margin-top: 1rem;
+    animation: popIn 0.5s cubic-bezier(.175,.885,.32,1.275);
+  }
+  .final-celebration.show { display: block; }
+  .final-celebration .big-icon { font-size: 52px; margin-bottom: 10px; }
+  .final-celebration h2 { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; color: var(--purple-800); margin-bottom: 8px; }
+  .final-celebration p { font-size: 14px; color: var(--purple-600); margin-bottom: 6px; }
+  .final-stars { font-size: 20px; letter-spacing: 3px; }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+
+  /* SECTION LABEL */
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-hint); margin-bottom: 0.75rem; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; padding: 0; margin-top: 8px; }
+  .checklist li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; line-height: 1.5; }
+  .checklist li::before { content: "☐"; font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  @media (max-width: 480px) { .info-grid { grid-template-columns: 1fr; } }
+  .info-cell { background: var(--bg); border-radius: var(--radius); border: 1px solid var(--border); padding: 10px 12px; }
+  .info-cell .ic-title { font-size: 11px; font-weight: 600; color: var(--purple-600); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .info-cell p { font-size: 13px; color: var(--text-muted); }
+
+  /* FORMAT CHIPS */
+  .format-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .chip { padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .chip-png { background: var(--blue-50); color: var(--blue-800); }
+  .chip-jpg { background: var(--green-50); color: var(--green-800); }
+  .chip-pdf { background: var(--coral-50); color: var(--coral-400); }
+  .chip-mp4 { background: var(--pink-50); color: var(--pink-600); }
+
+  /* MODULE OVERVIEW CARDS */
+  .mod-overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+  .mod-card {
+    background: var(--surface); border-radius: var(--radius-lg);
+    border: 1px solid var(--border); padding: 1rem 0.85rem;
+    text-align: center; cursor: pointer;
+    transition: all 0.2s; box-shadow: var(--shadow);
+  }
+  .mod-card:hover { border-color: var(--purple-200); transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .mod-card .mc-icon { font-size: 28px; margin-bottom: 6px; }
+  .mod-card .mc-name { font-size: 12px; font-weight: 600; color: var(--text); }
+  .mod-card .mc-desc { font-size: 11px; color: var(--text-hint); margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Diseño Digital · Nivel Básico</div>
+    <h1>Aprende Canva desde cero 🎨</h1>
+    <p>5 módulos · Actividades interactivas · Proyectos reales en Canva</p>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="mainProgress"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">0 de 5 módulos completados</div>
+    <div class="star-counter">
+      <i class="ti ti-star-filled"></i>
+      <span id="starCount">0 estrellas ganadas</span>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs" id="tabsRow">
+    <button class="tab-btn active" onclick="showModule(0)">
+      <span class="tab-icon"><i class="ti ti-map-2"></i></span>
+      <span class="tab-check">✓</span> Inicio
+    </button>
+    <button class="tab-btn" onclick="showModule(1)">
+      <span class="tab-icon"><i class="ti ti-eye"></i></span>
+      <span class="tab-check">✓</span> Módulo 1
+    </button>
+    <button class="tab-btn" onclick="showModule(2)">
+      <span class="tab-icon"><i class="ti ti-palette"></i></span>
+      <span class="tab-check">✓</span> Módulo 2
+    </button>
+    <button class="tab-btn" onclick="showModule(3)">
+      <span class="tab-icon"><i class="ti ti-photo"></i></span>
+      <span class="tab-check">✓</span> Módulo 3
+    </button>
+    <button class="tab-btn" onclick="showModule(4)">
+      <span class="tab-icon"><i class="ti ti-presentation"></i></span>
+      <span class="tab-check">✓</span> Módulo 4
+    </button>
+    <button class="tab-btn" onclick="showModule(5)">
+      <span class="tab-icon"><i class="ti ti-rocket"></i></span>
+      <span class="tab-check">✓</span> Módulo 5
+    </button>
+  </div>
+
+  <!-- ═══ MÓDULO 0: INICIO ═══ -->
+  <div class="module active" id="mod0">
+    <div class="module-header">
+      <div class="mod-icon" style="background:var(--purple-50);">🗺️</div>
+      <div>
+        <div class="mod-title">Tu hoja de ruta de diseñador</div>
+        <div class="mod-sub">Descubre qué vas a aprender en este curso</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>¿Qué es Canva?</h3>
+      <p>Canva es una herramienta de diseño gráfico en línea que te permite crear publicaciones, presentaciones, carteles, tarjetas y mucho más — sin necesidad de ser experto. Es usada por millones de personas en todo el mundo, desde estudiantes hasta grandes empresas.</p>
+      <div class="tip" style="margin-top:12px;">
+        <p>💡 Canva tiene versión gratuita con cientos de plantillas. Con tu correo escolar puedes acceder a Canva para Educación completamente gratis.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>¿Qué vas a lograr al terminar este curso?</h3>
+      <p style="margin-bottom:10px;">Marca cada meta cuando sientas que la has alcanzado:</p>
+      <div class="goals-grid" id="goalsGrid">
+        <div class="goal-item" id="gi0" onclick="toggleGoal(0)"><div class="goal-circle" id="gc0"></div><div class="goal-text">Conocer la interfaz de Canva</div></div>
+        <div class="goal-item" id="gi1" onclick="toggleGoal(1)"><div class="goal-circle" id="gc1"></div><div class="goal-text">Usar colores y tipografías</div></div>
+        <div class="goal-item" id="gi2" onclick="toggleGoal(2)"><div class="goal-circle" id="gc2"></div><div class="goal-text">Insertar imágenes y elementos</div></div>
+        <div class="goal-item" id="gi3" onclick="toggleGoal(3)"><div class="goal-circle" id="gc3"></div><div class="goal-text">Crear mi primera publicación</div></div>
+        <div class="goal-item" id="gi4" onclick="toggleGoal(4)"><div class="goal-circle" id="gc4"></div><div class="goal-text">Hacer una presentación completa</div></div>
+        <div class="goal-item" id="gi5" onclick="toggleGoal(5)"><div class="goal-circle" id="gc5"></div><div class="goal-text">Compartir y exportar mi diseño</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Los 5 módulos del curso</h3>
+      <div class="mod-overview">
+        <div class="mod-card" onclick="showModule(1)"><div class="mc-icon">🔍</div><div class="mc-name">Módulo 1</div><div class="mc-desc">Explorando Canva</div></div>
+        <div class="mod-card" onclick="showModule(2)"><div class="mc-icon">🎨</div><div class="mc-name">Módulo 2</div><div class="mc-desc">Color y tipografía</div></div>
+        <div class="mod-card" onclick="showModule(3)"><div class="mc-icon">📸</div><div class="mc-name">Módulo 3</div><div class="mc-desc">Imágenes y elementos</div></div>
+        <div class="mod-card" onclick="showModule(4)"><div class="mc-icon">🎤</div><div class="mc-name">Módulo 4</div><div class="mc-desc">Presentaciones</div></div>
+        <div class="mod-card" onclick="showModule(5)"><div class="mc-icon">🚀</div><div class="mc-name">Módulo 5</div><div class="mc-desc">Compartir y exportar</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>¿Cómo funciona este curso?</h3>
+      <ul>
+        <li>Cada módulo tiene teoría breve + actividades aquí + tareas en Canva.</li>
+        <li>Ganas <strong>⭐ estrellas</strong> respondiendo correctamente las preguntas.</li>
+        <li>Al completar cada módulo recibes una insignia especial.</li>
+        <li>El progreso se guarda mientras tengas esta página abierta.</li>
+        <li>¡Puedes repetir los módulos cuantas veces quieras!</li>
+      </ul>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn primary" onclick="showModule(1)">Empezar módulo 1 <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- ═══ MÓDULO 1 ═══ -->
+  <div class="module" id="mod1">
+    <div class="module-header">
+      <div class="mod-icon" style="background:var(--teal-50);">🔍</div>
+      <div>
+        <div class="mod-title">Módulo 1 — Explorando Canva</div>
+        <div class="mod-sub">Conoce la interfaz y los primeros pasos</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Las 3 zonas de la interfaz</h3>
+      <p>Al entrar a Canva y abrir un diseño, verás tres zonas principales:</p>
+      <div class="info-grid" style="margin-top:12px;">
+        <div class="info-cell"><div class="ic-title">📋 Panel izquierdo</div><p>Aquí están las plantillas, elementos, fotos, texto, subir archivos y más.</p></div>
+        <div class="info-cell"><div class="ic-title">🖼️ Área de diseño</div><p>Tu lienzo en blanco al centro. Aquí construyes y editas todo visualmente.</p></div>
+        <div class="info-cell"><div class="ic-title">⬆️ Barra superior</div><p>Opciones de archivo, deshacer, compartir y descargar tu diseño.</p></div>
+        <div class="info-cell"><div class="ic-title">🎛️ Barra contextual</div><p>Aparece cuando seleccionas algo. Muestra opciones según el elemento elegido.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Tipos de diseño que puedes crear</h3>
+      <ul>
+        <li><strong>Publicaciones de redes sociales:</strong> Instagram, Facebook, Twitter/X</li>
+        <li><strong>Presentaciones:</strong> como PowerPoint pero más fácil y visual</li>
+        <li><strong>Carteles y afiches:</strong> para eventos, campañas o decoración</li>
+        <li><strong>Tarjetas:</strong> de cumpleaños, invitaciones, felicitaciones</li>
+        <li><strong>Documentos:</strong> CV, reportes, infografías</li>
+      </ul>
+      <div class="tip"><p>💡 Al crear un diseño, Canva te pide elegir el tamaño. Para Instagram: 1080×1080 px. Para presentaciones: 1920×1080 px. Para afiches: A4 o carta.</p></div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Actividad aquí</div>
+
+    <div class="activity">
+      <span class="badge-pill pill-here"><i class="ti ti-pencil"></i> Pregunta de comprensión</span>
+      <h4>¿Dónde está cada cosa?</h4>
+      <p>Acabas de leer sobre las zonas de Canva. ¡Demuestra que lo entendiste!</p>
+      <div id="q1">
+        <p class="quiz-question">¿En qué zona de Canva encuentras las plantillas y fotos listas para usar?</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ('q1',this,false)">En la barra superior</button>
+          <button class="quiz-opt" onclick="checkQ('q1',this,true)">En el panel izquierdo</button>
+          <button class="quiz-opt" onclick="checkQ('q1',this,false)">En el área de diseño (centro)</button>
+        </div>
+        <div class="quiz-fb" id="q1-fb"></div>
+      </div>
+    </div>
+
+    <div class="activity">
+      <span class="badge-pill pill-canva"><i class="ti ti-external-link"></i> Tarea en Canva</span>
+      <h4>Misión 1: Entra a Canva y explora 5 minutos</h4>
+      <p>Crea una cuenta gratuita si no tienes. Navega por el inicio de Canva y encuentra diferentes tipos de plantillas.</p>
+      <div class="copy-block" id="copy1">
+        <p>📋 Instrucción para llevar a Canva:
+Explora el panel de inicio de Canva durante 5 minutos.
+Escribe en tu cuaderno 3 tipos de diseño que encuentres.
+Ejemplo: "Presentaciones, Publicaciones de Instagram, Tarjetas de visita."
+Después, abre UNA plantilla que te llame la atención y observa sus zonas.</p>
+        <button class="copy-btn" id="cb1" onclick="copyText('copy1','cb1')"><i class="ti ti-copy"></i> Copiar</button>
+      </div>
+      <a class="canva-btn" href="https://www.canva.com" target="_blank" rel="noopener">
+        <i class="ti ti-external-link"></i> Abrir Canva
+      </a>
+    </div>
+
+    <div class="badge-earned" id="badge1">
+      <div class="badge-icon">🏅</div>
+      <div>
+        <strong>¡Insignia desbloqueada!</strong>
+        <span class="badge-desc">Explorador de Canva — completaste el módulo 1 ⭐</span>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn" onclick="showModule(0)"><i class="ti ti-arrow-left"></i> Atrás</button>
+      <button class="btn success" id="complete1" onclick="completeModule(1)"><i class="ti ti-check"></i> Completar módulo</button>
+      <button class="btn primary" onclick="showModule(2)">Módulo 2 <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- ═══ MÓDULO 2 ═══ -->
+  <div class="module" id="mod2">
+    <div class="module-header">
+      <div class="mod-icon" style="background:var(--purple-50);">🎨</div>
+      <div>
+        <div class="mod-title">Módulo 2 — Color y tipografía</div>
+        <div class="mod-sub">El lenguaje visual de todo diseño</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>¿Por qué importan los colores?</h3>
+      <p>Los colores comunican emociones antes de que leas una sola palabra. Los diseñadores eligen colores conscientemente para provocar sensaciones:</p>
+      <div class="info-grid" style="margin-top:12px;">
+        <div class="info-cell"><div class="ic-title" style="color:#D85A30;">🔴 Rojo / Naranja</div><p>Energía, urgencia, pasión. Bueno para ofertas o deportes.</p></div>
+        <div class="info-cell"><div class="ic-title" style="color:#185FA5;">🔵 Azul</div><p>Confianza, tecnología, calma. Favorito de bancos y apps.</p></div>
+        <div class="info-cell"><div class="ic-title" style="color:#3B6D11;">🟢 Verde</div><p>Naturaleza, salud, crecimiento. Ideal para temas ecológicos.</p></div>
+        <div class="info-cell"><div class="ic-title" style="color:#534AB7;">🟣 Morado</div><p>Creatividad, misterio, lujo. Funciona para arte y música.</p></div>
+      </div>
+      <div class="tip"><p>💡 En Canva puedes usar la función <strong>"Paletas de colores"</strong> para guardar tus colores favoritos y usarlos en todos tus diseños.</p></div>
+    </div>
+
+    <div class="card">
+      <h3>Tipografía: más que solo letras</h3>
+      <p>La tipografía es la forma de las letras. Comunica el tono de tu mensaje:</p>
+      <ul style="margin-top:8px;">
+        <li><strong>Fuentes con serifa</strong> (Georgia, Times): formales, elegantes, clásicas.</li>
+        <li><strong>Fuentes sans-serif</strong> (Helvetica, Lato): modernas, limpias, digitales.</li>
+        <li><strong>Fuentes decorativas</strong> (scripts, display): impactantes, úsalas solo en títulos.</li>
+      </ul>
+      <div class="tip"><p>🏆 <strong>Regla de oro:</strong> usa máximo 2 fuentes distintas por diseño. Una para títulos y otra para el cuerpo del texto.</p></div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Actividad aquí</div>
+
+    <div class="activity">
+      <span class="badge-pill pill-here"><i class="ti ti-pencil"></i> Pregunta de comprensión</span>
+      <h4>La regla de las fuentes</h4>
+      <div id="q2">
+        <p class="quiz-question">Según la regla de oro del diseño, ¿cuántas fuentes como máximo debes usar en un diseño?</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ('q2',this,false)">Tantas como quieras, para que sea llamativo</button>
+          <button class="quiz-opt" onclick="checkQ('q2',this,true)">Máximo 2 fuentes distintas</button>
+          <button class="quiz-opt" onclick="checkQ('q2',this,false)">5 fuentes: una por sección</button>
+        </div>
+        <div class="quiz-fb" id="q2-fb"></div>
+      </div>
+    </div>
+
+    <div class="activity">
+      <span class="badge-pill pill-reto"><i class="ti ti-bulb"></i> Reto creativo</span>
+      <h4>Diseña tu paleta de 3 colores</h4>
+      <p>Elige un tema que te guste (deporte, naturaleza, tecnología, música, arte). Escoge 3 colores que lo representen y crea un diseño de prueba en Canva.</p>
+      <div class="copy-block" id="copy2">
+        <p>🎨 Pasos en Canva:
+1. Crea un diseño en blanco (cualquier tamaño).
+2. Inserta 3 rectángulos grandes, uno al lado del otro.
+3. Cambia el color de cada rectángulo: uno principal, uno secundario, uno de acento.
+4. Añade texto encima de cada color con su nombre o emoción.
+5. En la esquina, escribe el nombre de tu tema con la fuente que más te guste.
+¡Guarda el diseño como "Mi paleta de [tema]"!</p>
+        <button class="copy-btn" id="cb2" onclick="copyText('copy2','cb2')"><i class="ti ti-copy"></i> Copiar</button>
+      </div>
+      <a class="canva-btn" href="https://www.canva.com/design/new" target="_blank" rel="noopener">
+        <i class="ti ti-external-link"></i> Crear diseño en Canva
+      </a>
+    </div>
+
+    <div class="activity">
+      <span class="badge-pill pill-reflexion"><i class="ti ti-heart"></i> Reflexión</span>
+      <h4>¿Qué colores te representan a ti?</h4>
+      <p>Piensa: si fuera a crear una marca personal (tu logo, tu Instagram), ¿qué colores usarías y por qué? Escríbelo en tu cuaderno antes de seguir.</p>
+    </div>
+
+    <div class="badge-earned" id="badge2">
+      <div class="badge-icon">🎨</div>
+      <div>
+        <strong>¡Insignia desbloqueada!</strong>
+        <span class="badge-desc">Artista de colores — completaste el módulo 2 ⭐</span>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn" onclick="showModule(1)"><i class="ti ti-arrow-left"></i> Atrás</button>
+      <button class="btn success" id="complete2" onclick="completeModule(2)"><i class="ti ti-check"></i> Completar módulo</button>
+      <button class="btn primary" onclick="showModule(3)">Módulo 3 <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- ═══ MÓDULO 3 ═══ -->
+  <div class="module" id="mod3">
+    <div class="module-header">
+      <div class="mod-icon" style="background:var(--coral-50);">📸</div>
+      <div>
+        <div class="mod-title">Módulo 3 — Imágenes y elementos</div>
+        <div class="mod-sub">Dale vida visual a tus diseños</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Imágenes en Canva</h3>
+      <p>Canva tiene millones de fotos gratuitas integradas. También puedes subir las tuyas desde tu dispositivo:</p>
+      <ul style="margin-top:8px;">
+        <li><strong>Fotos de stock:</strong> Panel izquierdo → "Fotos". Busca por palabras clave.</li>
+        <li><strong>Tus propias fotos:</strong> Panel izquierdo → "Subir archivos" → selecciona la imagen.</li>
+        <li><strong>Imagen de fondo:</strong> Haz clic derecho sobre una foto → "Establecer como fondo".</li>
+      </ul>
+      <div class="tip"><p>💡 <strong>Truco pro:</strong> Arrastra una foto directamente sobre un marco (forma predefinida) y Canva la recortará automáticamente a esa forma. ¡Muy útil para fotos circulares!</p></div>
+    </div>
+
+    <div class="card">
+      <h3>Elementos gráficos que puedes usar</h3>
+      <div class="info-grid">
+        <div class="info-cell"><div class="ic-title">✏️ Íconos</div><p>Pequeñas ilustraciones que refuerzan el mensaje. Canva tiene miles gratis.</p></div>
+        <div class="info-cell"><div class="ic-title">🖼️ Marcos</div><p>Encuadran fotos con formas: círculo, estrella, corazón, hexágono y más.</p></div>
+        <div class="info-cell"><div class="ic-title">📐 Formas</div><p>Rectángulos, círculos, flechas. Dividen secciones y dan orden visual.</p></div>
+        <div class="info-cell"><div class="ic-title">✨ Stickers</div><p>Elementos animados ideales para stories de Instagram o contenido divertido.</p></div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Actividad aquí</div>
+
+    <div class="activity">
+      <span class="badge-pill pill-here"><i class="ti ti-pencil"></i> Pregunta de comprensión</span>
+      <h4>Subir tus propias fotos</h4>
+      <div id="q3">
+        <p class="quiz-question">Si quieres usar una foto que tomaste con tu celular en un diseño de Canva, ¿qué pasos sigues?</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ('q3',this,false)">Barra superior → Archivo → Importar</button>
+          <button class="quiz-opt" onclick="checkQ('q3',this,true)">Panel izquierdo → "Subir archivos" → selecciono mi foto</button>
+          <button class="quiz-opt" onclick="checkQ('q3',this,false)">Buscar mi foto en "Fotos de stock" de Canva</button>
+        </div>
+        <div class="quiz-fb" id="q3-fb"></div>
+      </div>
+    </div>
+
+    <div class="activity">
+      <span class="badge-pill pill-reto"><i class="ti ti-bulb"></i> Reto creativo</span>
+      <h4>Mi primera portada de red social</h4>
+      <p>Crea una publicación de Instagram sobre un tema que te guste: tu deporte favorito, tu película favorita, una cita que te inspire, tu comida favorita.</p>
+      <div class="copy-block" id="copy3">
+        <p>📋 Pasos en Canva:
+1. Crea → "Publicación de Instagram" (1080×1080 px).
+2. En "Fotos", busca una imagen sobre tu tema y agrégala como fondo.
+3. En "Elementos", añade un ícono o forma decorativa.
+4. En "Texto", añade un título llamativo con la fuente que más te guste.
+5. Ajusta los colores del texto para que contrasten con la imagen.
+6. Nombra tu diseño "Mi publicación de [tema]" y guárdalo.
+✅ Requisitos: 1 imagen de fondo + 1 elemento gráfico + 1 texto.</p>
+        <button class="copy-btn" id="cb3" onclick="copyText('copy3','cb3')"><i class="ti ti-copy"></i> Copiar</button>
+      </div>
+      <a class="canva-btn" href="https://www.canva.com/create/instagram-posts/" target="_blank" rel="noopener">
+        <i class="ti ti-external-link"></i> Plantillas de Instagram en Canva
+      </a>
+    </div>
+
+    <div class="badge-earned" id="badge3">
+      <div class="badge-icon">📸</div>
+      <div>
+        <strong>¡Insignia desbloqueada!</strong>
+        <span class="badge-desc">Creador visual — completaste el módulo 3 ⭐</span>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn" onclick="showModule(2)"><i class="ti ti-arrow-left"></i> Atrás</button>
+      <button class="btn success" id="complete3" onclick="completeModule(3)"><i class="ti ti-check"></i> Completar módulo</button>
+      <button class="btn primary" onclick="showModule(4)">Módulo 4 <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- ═══ MÓDULO 4 ═══ -->
+  <div class="module" id="mod4">
+    <div class="module-header">
+      <div class="mod-icon" style="background:var(--blue-50);">🎤</div>
+      <div>
+        <div class="mod-title">Módulo 4 — Presentaciones</div>
+        <div class="mod-sub">Comunica ideas con diapositivas profesionales</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Estructura de una buena presentación</h3>
+      <ul>
+        <li><strong>Diapositiva 1 — Portada:</strong> título impactante + imagen + tu nombre.</li>
+        <li><strong>Diapositivas 2-4 — Contenido:</strong> máximo 3 ideas por diapositiva. Una idea por diapositiva es lo ideal.</li>
+        <li><strong>Diapositiva 5+ — Datos o evidencia:</strong> gráficas, fotos, ejemplos.</li>
+        <li><strong>Última diapositiva — Cierre:</strong> conclusión + llamado a la acción o pregunta final.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Reglas de diseño para diapositivas</h3>
+      <ul>
+        <li>Máximo <strong>6 líneas de texto</strong> por diapositiva. Menos es más.</li>
+        <li>Tamaño de fuente mínimo: <strong>24px</strong> para texto, <strong>40px+</strong> para títulos.</li>
+        <li>Contraste alto: fondo oscuro + texto claro, o fondo claro + texto oscuro.</li>
+        <li>Una imagen relevante vale más que un párrafo de texto.</li>
+        <li>Usa la misma paleta de colores en todas las diapositivas.</li>
+      </ul>
+      <div class="tip"><p>💡 En Canva puedes <strong>"Presentar"</strong> directamente desde el navegador sin descargar nada. También hay modo con notas del presentador.</p></div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Actividad aquí</div>
+
+    <div class="activity">
+      <span class="badge-pill pill-here"><i class="ti ti-pencil"></i> Pregunta de comprensión</span>
+      <h4>Reglas de presentaciones</h4>
+      <div id="q4">
+        <p class="quiz-question">Según las reglas aprendidas, ¿cuántas líneas de texto como máximo se recomiendan por diapositiva?</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ('q4',this,false)">Todo el texto que quepa</button>
+          <button class="quiz-opt" onclick="checkQ('q4',this,false)">10 líneas como máximo</button>
+          <button class="quiz-opt" onclick="checkQ('q4',this,true)">6 líneas como máximo</button>
+        </div>
+        <div class="quiz-fb" id="q4-fb"></div>
+      </div>
+    </div>
+
+    <div class="activity">
+      <span class="badge-pill pill-reflexion"><i class="ti ti-heart"></i> Reflexión + Canva</span>
+      <h4>Presenta "Quién soy yo" en 5 diapositivas</h4>
+      <p>Crea una presentación personal siguiendo exactamente esta estructura guiada. ¡Es tu oportunidad de presentarte al mundo con diseño!</p>
+      <div class="copy-block" id="copy4">
+        <p>🎤 Estructura para tu presentación personal:
+Slide 1 — PORTADA: Mi nombre + una imagen o color que me represente + el texto "Sobre mí"
+Slide 2 — MIS GUSTOS: 3 cosas que me apasionan (con íconos de Canva para cada una)
+Slide 3 — MI LOGRO FAVORITO: Un momento o logro del que me sienta orgulloso/a (foto o ilustración)
+Slide 4 — MI META: Una meta que tengo para este año o el futuro
+Slide 5 — MI FRASE: Una cita o frase que me inspire, sobre fondo de color sólido y letra grande
+
+Recuerda: usa la misma paleta de 2-3 colores en todas las diapositivas.</p>
+        <button class="copy-btn" id="cb4" onclick="copyText('copy4','cb4')"><i class="ti ti-copy"></i> Copiar</button>
+      </div>
+      <a class="canva-btn" href="https://www.canva.com/presentations/" target="_blank" rel="noopener">
+        <i class="ti ti-external-link"></i> Plantillas de presentación en Canva
+      </a>
+    </div>
+
+    <div class="badge-earned" id="badge4">
+      <div class="badge-icon">🎤</div>
+      <div>
+        <strong>¡Insignia desbloqueada!</strong>
+        <span class="badge-desc">Presentador pro — completaste el módulo 4 ⭐</span>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn" onclick="showModule(3)"><i class="ti ti-arrow-left"></i> Atrás</button>
+      <button class="btn success" id="complete4" onclick="completeModule(4)"><i class="ti ti-check"></i> Completar módulo</button>
+      <button class="btn primary" onclick="showModule(5)">Módulo 5 <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- ═══ MÓDULO 5 ═══ -->
+  <div class="module" id="mod5">
+    <div class="module-header">
+      <div class="mod-icon" style="background:var(--green-50);">🚀</div>
+      <div>
+        <div class="mod-title">Módulo 5 — Compartir y exportar</div>
+        <div class="mod-sub">Muestra tu trabajo al mundo</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Formatos para exportar tu diseño</h3>
+      <p>Canva te deja descargar tu diseño en varios formatos según cómo lo vayas a usar:</p>
+      <div class="format-chips">
+        <span class="chip chip-png">PNG — Alta calidad, fondos transparentes</span>
+        <span class="chip chip-jpg">JPG — Fotos y diseños, pesa menos</span>
+        <span class="chip chip-pdf">PDF — Para imprimir documentos formales</span>
+        <span class="chip chip-mp4">MP4 / GIF — Diseños animados y stories</span>
+      </div>
+      <div class="tip" style="margin-top:12px;"><p>💡 Para redes sociales usa <strong>PNG o JPG</strong>. Para entregar trabajos escolares usa <strong>PDF</strong>. Para stories con animación usa <strong>MP4 o GIF</strong>.</p></div>
+    </div>
+
+    <div class="card">
+      <h3>Compartir sin descargar</h3>
+      <p>Con el botón <strong>"Compartir"</strong> de Canva puedes:</p>
+      <ul style="margin-top:8px;">
+        <li><strong>Enviar un enlace de solo vista:</strong> para que otros vean tu diseño sin editarlo.</li>
+        <li><strong>Enlace de edición colaborativa:</strong> tus compañeros pueden editar contigo en tiempo real.</li>
+        <li><strong>Publicar en redes sociales:</strong> directamente desde Canva a Instagram, Facebook y más.</li>
+        <li><strong>Presentar en modo pantalla completa:</strong> para presentaciones en clase.</li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Actividad aquí</div>
+
+    <div class="activity">
+      <span class="badge-pill pill-here"><i class="ti ti-pencil"></i> Pregunta de comprensión</span>
+      <h4>Elegir el formato correcto</h4>
+      <div id="q5">
+        <p class="quiz-question">Vas a entregar un trabajo escolar que incluye texto y deberá imprimirse. ¿Qué formato de exportación usarías?</p>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ('q5',this,false)">MP4, para que se vea animado</button>
+          <button class="quiz-opt" onclick="checkQ('q5',this,false)">GIF, porque pesa poco</button>
+          <button class="quiz-opt" onclick="checkQ('q5',this,true)">PDF, ideal para imprimir documentos formales</button>
+        </div>
+        <div class="quiz-fb" id="q5-fb"></div>
+      </div>
+    </div>
+
+    <div class="activity">
+      <span class="badge-pill pill-final"><i class="ti ti-trophy"></i> Proyecto final del curso</span>
+      <h4>🏆 Afiche de una causa que te importa</h4>
+      <p>Diseña un afiche profesional sobre algo que te importe: medio ambiente, derechos de los jóvenes, tecnología, salud mental, arte, educación. Este es tu proyecto final para demostrar todo lo que aprendiste.</p>
+      <div class="copy-block" id="copy5">
+        <p>✅ Lista de verificación antes de exportar tu afiche final:
+□ ¿Tiene un título claro y poderoso?
+□ ¿La imagen principal es relevante al tema?
+□ ¿Usé máximo 2 fuentes distintas?
+□ ¿Los colores contrastan bien (se lee fácil)?
+□ ¿Incluí 1-2 datos o frases importantes?
+□ ¿Puse mi nombre como diseñador/a?
+□ ¿Revisé que no haya errores de ortografía?
+
+Cuando todo esté listo:
+→ Compartir → Descargar → PDF estándar o PNG
+→ Entrega el archivo a tu profesor/a o comparte el enlace.</p>
+        <button class="copy-btn" id="cb5" onclick="copyText('copy5','cb5')"><i class="ti ti-copy"></i> Copiar</button>
+      </div>
+      <a class="canva-btn" href="https://www.canva.com/create/posters/" target="_blank" rel="noopener">
+        <i class="ti ti-external-link"></i> Plantillas de afiches en Canva
+      </a>
+    </div>
+
+    <div class="badge-earned" id="badge5">
+      <div class="badge-icon">🚀</div>
+      <div>
+        <strong>¡Insignia desbloqueada!</strong>
+        <span class="badge-desc">Diseñador certificado — completaste el módulo 5 ⭐</span>
+      </div>
+    </div>
+
+    <div class="final-celebration" id="finalCelebration">
+      <div class="big-icon">🎓</div>
+      <h2>¡Felicitaciones, diseñador!</h2>
+      <p>Completaste los 5 módulos del curso de Canva.</p>
+      <p>Ya tienes las bases para crear diseños increíbles y comunicar ideas de forma visual y profesional.</p>
+      <p style="margin-top:12px;font-size:13px;color:var(--purple-600);">Estrellas ganadas en este curso:</p>
+      <div class="final-stars" id="finalStars"></div>
+      <p style="margin-top:14px;font-size:13px;color:var(--teal-600);font-weight:600;">¡El diseño es tuyo — ahora ve y crea algo increíble! 🎨</p>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn" onclick="showModule(4)"><i class="ti ti-arrow-left"></i> Atrás</button>
+      <button class="btn success" id="complete5" onclick="completeModule(5)"><i class="ti ti-check"></i> Completar módulo</button>
+      <button class="btn" onclick="showModule(0)" style="margin-left:auto;"><i class="ti ti-home"></i> Inicio</button>
+    </div>
+  </div>
+
+</div><!-- end .wrapper -->
+
+<script>
+  let currentModule = 0;
+  let completedModules = [];
+  let stars = 0;
+  let goalsChecked = [];
+
+  function showModule(n) {
+    document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+    document.getElementById('mod' + n).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === n));
+    currentModule = n;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function checkQ(id, btn, correct) {
+    const container = document.getElementById(id);
+    if (container.dataset.answered) return;
+    container.dataset.answered = '1';
+    const allOpts = container.querySelectorAll('.quiz-opt');
+    allOpts.forEach(o => o.disabled = true);
+    const fb = document.getElementById(id + '-fb');
+    btn.classList.add(correct ? 'correct' : 'wrong');
+    fb.style.display = 'block';
+    if (correct) {
+      fb.className = 'quiz-fb ok';
+      fb.innerHTML = '<i class="ti ti-check"></i> ¡Correcto! +1 estrella ⭐ ganada';
+      stars++;
+      document.getElementById('starCount').textContent = stars + (stars === 1 ? ' estrella ganada' : ' estrellas ganadas');
+    } else {
+      fb.className = 'quiz-fb fail';
+      fb.innerHTML = '<i class="ti ti-x"></i> No es correcto. La respuesta correcta está resaltada en verde.';
+      allOpts.forEach(o => {
+        if (o.getAttribute('onclick') && o.getAttribute('onclick').includes('true')) {
+          o.classList.add('correct');
+        }
+      });
+    }
+  }
+
+  function completeModule(n) {
+    if (completedModules.includes(n)) return;
+    completedModules.push(n);
+    const btn = document.getElementById('complete' + n);
+    btn.disabled = true;
+    btn.innerHTML = '<i class="ti ti-check"></i> Completado';
+    document.getElementById('badge' + n).classList.add('show');
+    const tabs = document.querySelectorAll('.tab-btn');
+    tabs[n].classList.add('done');
+    updateProgress();
+    if (completedModules.length === 5) {
+      const cel = document.getElementById('finalCelebration');
+      cel.classList.add('show');
+      document.getElementById('finalStars').textContent = stars > 0 ? '⭐'.repeat(stars) : '¡Inténtalo de nuevo!';
+      cel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function updateProgress() {
+    const pct = (completedModules.length / 5) * 100;
+    document.getElementById('mainProgress').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent =
+      completedModules.length + ' de 5 módulos completados';
+  }
+
+  function toggleGoal(n) {
+    const item = document.getElementById('gi' + n);
+    const circle = document.getElementById('gc' + n);
+    const checked = item.classList.toggle('checked');
+    circle.textContent = checked ? '✓' : '';
+  }
+
+  function copyText(blockId, btnId) {
+    const block = document.getElementById(blockId);
+    const text = block.querySelector('p').innerText;
+    const btn = document.getElementById(btnId);
+    navigator.clipboard.writeText(text).then(() => {
+      btn.classList.add('copied');
+      btn.innerHTML = '<i class="ti ti-check"></i> ¡Copiado!';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = '<i class="ti ti-copy"></i> Copiar';
+      }, 2500);
+    }).catch(() => {
+      btn.innerHTML = 'Selecciona el texto';
+      setTimeout(() => { btn.innerHTML = '<i class="ti ti-copy"></i> Copiar'; }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
